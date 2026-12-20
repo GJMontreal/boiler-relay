@@ -112,7 +112,7 @@ The end switch pairing is verified on the device for all five valves, by boost t
 
 The service sets every end switch input to gpio mode with the pull disabled when it starts, so no input relies on its power-on state.
 
-The BackRoom end switch is faulty. After the control loop turned the output off at 16:39:51 local on 2026-11-07, `P8_27` stayed high for about 10 minutes, until the actuator was pushed by hand. Until the switch is replaced, a BackRoom call can leave `P8_27` high and keep the boiler on with no demand.
+The BackRoom end switch was faulty. After the control loop turned the output off at 16:39:51 local on 2026-11-07, `P8_27` stayed high for about 10 minutes, until the actuator was pushed by hand. The end switch has since been replaced and verified.
 
 ## Status
 The `more_better_modular` branch is the development branch. It replaced the original scripts with the `boiler_relay` package. `deploy.sh`, `deploy/switch.sh` and the systemd units have been written for it and have not been run against the device.

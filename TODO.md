@@ -23,7 +23,6 @@ The project controls two systems, set per zone by the `system` field. Hydronic i
 - [x] Harden the v2 and shadow units for boot: order after `redis-server` and `mosquitto`, restart after 5 seconds and never hit the start limit. `switch.sh v2` leaves the shadow running.
 - [x] Add a top-level `pid` default so the live gains are set once, with the zone block, then the top-level block, then the built-in values.
 - [ ] Compare the shadow's candidate gains with the legacy controller on the Compare page over a few heating cycles, then decide the gains for v2.
-- [ ] Replace the BackRoom end switch (`P8_27`). It stayed high for about 10 minutes after the output turned off on 2026-11-07, and a BackRoom call can keep the boiler on with no demand until then.
 
 ## Backlog
 
