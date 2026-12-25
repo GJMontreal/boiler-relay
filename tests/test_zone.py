@@ -417,14 +417,15 @@ def test_state_changes_are_logged_once(redis_client, gpio, run_ticks, caplog):
   assert caplog.text.count("zone Bedrooms None -> HeatingCoolingState.HEAT") == 1
 
 
-def test_a_window_summary_is_logged_when_the_cycle_wraps(redis_client, gpio, run_ticks, caplog):
+def test_a_window_summary_is_logged_at_debug_when_the_cycle_wraps(redis_client, gpio, run_ticks, caplog):
   seed(redis_client, current=20, target=21, state=1)
   zone = make_fixed_zone(0.5, control_interval=0.5)
 
-  with caplog.at_level(logging.INFO, logger="boiler_relay.zone"):
+  with caplog.at_level(logging.DEBUG, logger="boiler_relay.zone"):
     run_ticks(zone, 6)
 
   assert "zone Bedrooms window control_mean=0.500 on_fraction=0.500 ticks=6" in caplog.text
+  assert not [record for record in caplog.records if record.levelno >= logging.INFO and "window control_mean" in record.getMessage()]
 
 
 def test_a_failed_tick_does_not_stop_the_loop(redis_client, gpio, run_ticks, monkeypatch):

@@ -257,7 +257,7 @@ class Zone(Thread):
         self.cycle += 1
         if self.cycle > self.duration - 1:
             self.cycle = 0
-            log.info("zone %s window control_mean=%.3f on_fraction=%.3f ticks=%d",
+            log.debug("zone %s window control_mean=%.3f on_fraction=%.3f ticks=%d",
                      self.name,
                      self.window_control / self.window_ticks,
                      self.window_on / self.window_ticks,
